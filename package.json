@@ -1,0 +1,20 @@
+{
+  "name": "content-hooks-mcp",
+  "version": "1.0.0",
+  "description": "Content Hooks MCP for creators and AI agents. Short-form content mechanics: 10 hook styles with failure modes, script structures for 5 formats, retention engineering, CTA rules, hook + script auditing. Receipts over hype.",
+  "main": "dist/main.js",
+  "type": "module",
+  "bin": { "content-hooks-mcp": "dist/main.js" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "npx ts-node src/main.ts"
+  },
+  "keywords": ["mcp", "mcp-server", "ai-agent", "hooks", "short-form", "tiktok", "reels", "content-creation", "scripts", "retention"],
+  "author": "Elisabeth Hitz",
+  "license": "MIT",
+  "files": ["dist", "README.md"],
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0" },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.3.0", "ts-node": "^10.9.0" },
+  "engines": { "node": ">=18.0.0" }
+}
