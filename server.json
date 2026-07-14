@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.closermethod/content-hooks-mcp",
+  "description": "Short-form hook styles, script structures, retention and CTA rules for creators.",
+  "repository": {
+    "url": "https://github.com/closermethod/content-hooks-mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "content-hooks-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
