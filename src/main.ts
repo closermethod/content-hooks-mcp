@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
  * Content Hooks MCP Server v1.0
- * By Elisabeth Hitz — short-form content mechanics for creators and AI agents.
+ * By Elisabeth Hitz, short-form content mechanics for creators and AI agents.
  *
  * 7 tools covering the full short-form content unit: hook mechanics, script
  * structures by format, retention engineering, CTA rules, and script auditing.
  *
  * The premise: the first 2 seconds decide whether the next 28 get watched.
- * But a hook without a script structure behind it is a broken promise — this
+ * But a hook without a script structure behind it is a broken promise, this
  * server covers the whole unit, not just the opener.
  *
  * This MCP does NOT generate finished scripts from nothing. It returns the
@@ -53,7 +53,7 @@ const HOOK_STYLES: Record<string, any> = {
     best_for: "receipt content, results content"
   },
   curiosity_gap: {
-    structure: "\"The [thing] nobody mentions about [topic] — and it changes [outcome].\"",
+    structure: "\"The [thing] nobody mentions about [topic], and it changes [outcome].\"",
     why_it_works: "Names a gap between what the viewer knows and what they need to know.",
     failure_mode: "Gap never closes (clickbait) or closes too late (they left).",
     best_for: "insider knowledge, mistakes content"
@@ -71,13 +71,13 @@ const HOOK_STYLES: Record<string, any> = {
     best_for: "corrective content, method content"
   },
   pattern_interrupt: {
-    structure: "Open mid-action or mid-sentence — no greeting, no context, already moving.",
+    structure: "Open mid-action or mid-sentence, no greeting, no context, already moving.",
     why_it_works: "Feed content that starts like feed content gets treated like feed content. Starting mid-story breaks the scroll rhythm.",
     failure_mode: "Interrupt with no thread to grab. Weird for weird's sake bounces.",
     best_for: "storytime, demos"
   },
   story_open: {
-    structure: "\"[Time marker], [concrete scene with stakes].\" — 'Last Tuesday a brand offered me $150 for 3 videos.'",
+    structure: "\"[Time marker], [concrete scene with stakes].\", 'Last Tuesday a brand offered me $150 for 3 videos.'",
     why_it_works: "Narrative transportation. A scene with stakes recruits attention involuntarily.",
     failure_mode: "Backstory before stakes. Start at the moment it got interesting.",
     best_for: "storytime, case studies"
@@ -91,7 +91,7 @@ const HOOK_STYLES: Record<string, any> = {
   future_pace: {
     structure: "\"By the end of this video you'll [specific capability].\"",
     why_it_works: "A concrete promise creates a completion contract.",
-    failure_mode: "Over-promise, under-deliver — the unfollow hook. Promise exactly what the video pays.",
+    failure_mode: "Over-promise, under-deliver, the unfollow hook. Promise exactly what the video pays.",
     best_for: "tutorials, how-to"
   },
   bold_claim: {
@@ -108,46 +108,46 @@ const HOOK_STYLES: Record<string, any> = {
 const SCRIPT_FORMATS: Record<string, any> = {
   talking_head: {
     beats: [
-      { t: "0-2s", beat: "HOOK — one of the 10 styles, verbatim strong" },
-      { t: "2-8s", beat: "STAKE — why this matters to THEM, or the receipt that earns the next 20 seconds" },
-      { t: "8-25s", beat: "PAYLOAD — 1-3 points max, each with a concrete example. One idea per video beats three ideas per video" },
-      { t: "25-30s", beat: "PAYOFF + CTA — close the loop the hook opened, then ONE ask" }
+      { t: "0-2s", beat: "HOOK, one of the 10 styles, verbatim strong" },
+      { t: "2-8s", beat: "STAKE, why this matters to THEM, or the receipt that earns the next 20 seconds" },
+      { t: "8-25s", beat: "PAYLOAD, 1-3 points max, each with a concrete example. One idea per video beats three ideas per video" },
+      { t: "25-30s", beat: "PAYOFF + CTA, close the loop the hook opened, then ONE ask" }
     ],
     rules: ["Cut every sentence that doesn't serve the hook's promise", "No intro, no 'hey guys', no channel housekeeping", "Captions on, first caption line restates the hook"]
   },
   voiceover_broll: {
     beats: [
       { t: "0-2s", beat: "HOOK over the strongest visual you have" },
-      { t: "2-10s", beat: "CONTEXT — what the viewer is looking at and why it matters" },
-      { t: "10-30s", beat: "WALKTHROUGH — visuals carry the narrative; voiceover adds what the eye can't see" },
+      { t: "2-10s", beat: "CONTEXT, what the viewer is looking at and why it matters" },
+      { t: "10-30s", beat: "WALKTHROUGH, visuals carry the narrative; voiceover adds what the eye can't see" },
       { t: "final 3s", beat: "PAYOFF + CTA" }
     ],
     rules: ["Visual changes every 2-3 seconds or attention leaks", "Voiceover never describes what's visibly obvious"]
   },
   tutorial: {
     beats: [
-      { t: "0-3s", beat: "FUTURE-PACE HOOK — the exact capability they'll have" },
-      { t: "3-8s", beat: "PROOF — show the end result FIRST" },
-      { t: "8-45s", beat: "STEPS — numbered, each step shown not described" },
+      { t: "0-3s", beat: "FUTURE-PACE HOOK, the exact capability they'll have" },
+      { t: "3-8s", beat: "PROOF, show the end result FIRST" },
+      { t: "8-45s", beat: "STEPS, numbered, each step shown not described" },
       { t: "final 5s", beat: "RECAP one-liner + CTA (save/follow for the next one)" }
     ],
     rules: ["Show the result before the steps or they won't trust the steps", "3-5 steps max; more = a carousel or a longer format"]
   },
   storytime: {
     beats: [
-      { t: "0-3s", beat: "STORY OPEN or PATTERN INTERRUPT — start at the interesting moment" },
-      { t: "3-15s", beat: "ESCALATION — stakes rise, one concrete detail per beat" },
-      { t: "15-25s", beat: "TURN — the twist, decision, or lesson moment" },
-      { t: "final 5s", beat: "LANDING — what it means for the viewer + CTA" }
+      { t: "0-3s", beat: "STORY OPEN or PATTERN INTERRUPT, start at the interesting moment" },
+      { t: "3-15s", beat: "ESCALATION, stakes rise, one concrete detail per beat" },
+      { t: "15-25s", beat: "TURN, the twist, decision, or lesson moment" },
+      { t: "final 5s", beat: "LANDING, what it means for the viewer + CTA" }
     ],
     rules: ["Chronology is optional; stakes-order beats time-order", "Every named detail must matter by the end (Chekhov's rule for short-form)"]
   },
   ugc_ad: {
     beats: [
-      { t: "0-2s", beat: "NATIVE HOOK — reads like content, not like an ad. Problem-first, never product-first" },
-      { t: "2-8s", beat: "PROBLEM AGITATION — the specific annoying moment the product kills" },
-      { t: "8-20s", beat: "PRODUCT AS DISCOVERY — 'then I found', shown in real use" },
-      { t: "20-30s", beat: "RESULT + soft CTA — outcome shown, one action" }
+      { t: "0-2s", beat: "NATIVE HOOK, reads like content, not like an ad. Problem-first, never product-first" },
+      { t: "2-8s", beat: "PROBLEM AGITATION, the specific annoying moment the product kills" },
+      { t: "8-20s", beat: "PRODUCT AS DISCOVERY, 'then I found', shown in real use" },
+      { t: "20-30s", beat: "RESULT + soft CTA, outcome shown, one action" }
     ],
     rules: ["The first 2 seconds must survive without the brand name", "One benefit per ad; the second benefit is the second ad"]
   }
@@ -162,7 +162,7 @@ const RETENTION_MECHANICS = [
   { mechanic: "pattern_break", how: "Change something every few seconds: camera angle, caption style, zoom, location, prop.", risk: "Breaks without content behind them read as desperation. Substance first." },
   { mechanic: "direct_address", how: "'You' every few sentences. Watch time follows perceived personal relevance.", risk: "Generic 'you' statements ('you need to hear this') are filler, not address." },
   { mechanic: "specificity_ladder", how: "Each beat more concrete than the last: claim → number → screenshot → name.", risk: "Going vaguer as the video progresses reverses the trust build." },
-  { mechanic: "loop_ending", how: "Final line references the opening line — makes rewatches and completes feel intentional.", risk: "Only works if the hook line was distinctive enough to remember." }
+  { mechanic: "loop_ending", how: "Final line references the opening line, makes rewatches and completes feel intentional.", risk: "Only works if the hook line was distinctive enough to remember." }
 ];
 
 // =====================================================
@@ -171,7 +171,7 @@ const RETENTION_MECHANICS = [
 const CTA_PLAYBOOK: Record<string, any> = {
   follow: { rule: "Give a reason tied to a content promise: 'I post the receipts every Tuesday.' Naked 'follow me' asks cost more than they earn.", placement: "After the payoff, never before." },
   comment_seed: { rule: "Ask a question with a low-effort, high-opinion answer ('flat fee or per-click?'). Comments are the algorithm's favorite signal and your reply-guy pipeline.", placement: "Last 3 seconds, also pinned as first comment." },
-  lead_magnet: { rule: "Name the artifact, not the link: 'The 5 pitches are in my bio, free.' Artifact-first CTAs convert; 'link in bio' alone is wallpaper.", placement: "After payoff. One CTA per video — a lead magnet CTA means no follow CTA." },
+  lead_magnet: { rule: "Name the artifact, not the link: 'The 5 pitches are in my bio, free.' Artifact-first CTAs convert; 'link in bio' alone is wallpaper.", placement: "After payoff. One CTA per video, a lead magnet CTA means no follow CTA." },
   product: { rule: "Only on receipt-backed content. The video proves; the CTA offers. Never CTA a product on a pure-value video with no proof beat.", placement: "Final beat, one sentence, price never in the video." },
   save_share: { rule: "'Save this for [specific future moment]' works on reference content (tutorials, lists). Shares follow identity ('send this to the friend who...').", placement: "Where the reference value peaks, often mid-video." }
 };
@@ -185,7 +185,7 @@ function auditHook(hook: string) {
   const issues: any[] = [];
   const words = hook.trim().split(/\s+/).length;
   if (words > 20) issues.push({ rule: "length", detail: `${words} words. A spoken hook over ~15-20 words runs past the 2-second window. Cut to the sharpest clause.` });
-  if (/^(hey|hi|hello|welcome back|what's up|so today|in this video)/i.test(hook.trim())) issues.push({ rule: "no_greeting", detail: "Greeting opener. The scroll doesn't wait for hello — start at the hook." });
+  if (/^(hey|hi|hello|welcome back|what's up|so today|in this video)/i.test(hook.trim())) issues.push({ rule: "no_greeting", detail: "Greeting opener. The scroll doesn't wait for hello, start at the hook." });
   for (const w of HYPE_WORDS) { if (hook.toLowerCase().includes(w)) { issues.push({ rule: "receipts_over_hype", detail: `Hype word: "${w}". Replace adjectives with a number, a name, or an artifact.` }); break; } }
   if (!/\d/.test(hook) && !/"[^"]+"/.test(hook)) issues.push({ rule: "specificity_check", detail: "No number and no quoted specific in the hook. Not always required, but the strongest hooks contain a verifiable specific.", severity: "consider" });
   const styleMatch = Object.entries(HOOK_STYLES).find(([k, v]) => {
@@ -198,7 +198,7 @@ function auditHook(hook: string) {
   return {
     verdict: issues.filter(i => i.severity !== "consider").length === 0 ? "PASS" : "NEEDS WORK",
     word_count: words,
-    detected_style: styleMatch ? styleMatch[0] : "unrecognized — compare against get_hook_mechanics styles",
+    detected_style: styleMatch ? styleMatch[0] : "unrecognized, compare against get_hook_mechanics styles",
     issues,
     upgrade_path: "Strongest version = your most specific true receipt stated in the style that fits your format. Run rewrite through the styles and pick the one that survives saying out loud."
   };
@@ -309,7 +309,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   }
   if (name === "get_full_pack") {
     return wrap({
-      pack: "Content Hooks MCP — Complete Library v1.0",
+      pack: "Content Hooks MCP. Complete Library v1.0",
       author: "Elisabeth Hitz",
       modules: { hook_styles: HOOK_STYLES, script_formats: SCRIPT_FORMATS, retention_mechanics: RETENTION_MECHANICS, cta_playbook: CTA_PLAYBOOK }
     });
