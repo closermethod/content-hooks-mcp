@@ -37,7 +37,7 @@ Claude Desktop config:
 
 ## The Family
 
-Get seen (this one) → get positioned ([personal-brand-mcp](https://github.com/closermethod/personal-brand-mcp)) → get the reply ([outbound-engine-mcp](https://github.com/closermethod/outbound-engine-mcp)) → price the deal ([creator-deals-mcp](https://github.com/closermethod/creator-deals-mcp)) → own the audience ([newsletter-growth-mcp](https://github.com/closermethod/newsletter-growth-mcp)). Full catalog: [MCP Hub](https://elisabethhitz-mcp.netlify.app)
+Get seen (this one) → get positioned ([personal-brand-mcp](https://github.com/closermethod/personal-brand-mcp)) → get the reply ([outbound-engine-mcp](https://github.com/closermethod/outbound-engine-mcp)) → price the deal ([creator-deals-mcp](https://github.com/closermethod/creator-deals-mcp)) → own the audience ([newsletter-growth-mcp](https://github.com/closermethod/newsletter-growth-mcp)). Full catalog: [MCP Hub](https://mcp.elisabethhitz.com)
 
 ## Built By
 
