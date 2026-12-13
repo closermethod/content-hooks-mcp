@@ -6,7 +6,7 @@
 
 ## Why This Exists
 
-AI agents drafting short-form content default to the same failure: greeting openers, hype adjectives, three ideas per video, and four CTAs. This MCP gives the agent the mechanics that survive contact with the feed — and auditors that fail drafts before they cost a post.
+AI agents drafting short-form content default to the same failure: greeting openers, hype adjectives, three ideas per video, and four CTAs. This MCP gives the agent the mechanics that survive contact with the feed, and auditors that fail drafts before they cost a post.
 
 The house rule everything here enforces: **receipts over hype.** A number you can screenshot beats any adjective.
 
@@ -41,6 +41,6 @@ Get seen (this one) → get positioned ([personal-brand-mcp](https://github.com/
 
 ## Built By
 
-[Elisabeth Hitz](https://www.linkedin.com/in/elisabethhitz) — 10+ years enterprise sales (Deel, Criteo, HBO), reverse-engineered for creators.
+[Elisabeth Hitz](https://www.linkedin.com/in/elisabethhitz), 10+ years enterprise sales (Deel, Criteo, HBO), reverse-engineered for creators.
 
 License: MIT
